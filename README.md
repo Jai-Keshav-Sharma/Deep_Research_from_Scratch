@@ -1,53 +1,57 @@
 # 🔬 Deep Research Agent System
 
-A comprehensive multi-agent research system built from scratch using LangGraph. This project demonstrates how to create sophisticated AI research agents that can cl## 🔧 Technical Implementation
+A comprehensive multi-agent research system built from scratch using LangGraph. This project demonstrates how to create sophisticated AI research agents that can clarify user requirements, conduct parallel research, and generate detailed reports.
 
-### State Management
-The system uses sophisticated state management with different schemas for different components:
+## � Table of Contents
 
-```python
-# Input validation
-AgentInputState: Only accepts user messages
+- [Overview](#overview)
+- [System Architecture](#️-system-architecture)
+- [Project Structure](#-project-structure)
+- [Key Components](#-key-components)
+- [Technical Implementation](#-technical-implementation)
+- [Setup & Usage](#-setup--usage)
+- [Example Results](#-example-results)
+- [System Modules](#-system-modules)
+- [Contributing](#-contributing)
+- [License](#-license)
 
-# Full workflow state
-AgentState: Complete system state with all fields
+## Overview
 
-# Research-specific state
-ResearcherState: Individual agent working state
+This repository contains a complete implementation of a deep research system that can:
 
-# Supervisor coordination state
-SupervisorState: Multi-agent coordination state
+- **Clarify Research Scope**: Intelligently determine if user queries need clarification
+- **Conduct Multi-Agent Research**: Deploy parallel research agents for complex topics
+- **Integrate Multiple Data Sources**: Use both web search APIs and Model Context Protocol (MCP) servers
+- **Generate Comprehensive Reports**: Synthesize findings into detailed, well-structured reports
+
+## 🏗️ System Architecture
+
+```mermaid
+graph TD
+    A[User Input] --> B[Scoping Agent]
+    B --> C{Needs Clarification?}
+    C -->|Yes| D[Clarify with User]
+    C -->|No| E[Generate Research Brief]
+    D --> E
+    E --> F[Supervisor Agent]
+    F --> G[Research Agent 1]
+    F --> H[Research Agent 2]
+    F --> I[Research Agent N]
+    G --> J[Aggregate Results]
+    H --> J
+    I --> J
+    J --> K[Generate Final Report]
+    K --> L[Comprehensive Research Report]
+    
+    style A fill:#e1f5fe
+    style L fill:#c8e6c9
+    style F fill:#fff3e0
+    style G fill:#fce4ec
+    style H fill:#fce4ec
+    style I fill:#fce4ec
 ```
 
-### Async Patterns
-Strategic use of async patterns for performance:
-- **Parallel Research**: Multiple agents working simultaneously
-- **Tool Execution**: Concurrent web searches and API calls
-- **State Transitions**: Efficient graph traversal
-
-### LangGraph Features
-Advanced graph patterns implemented:
-- **Conditional Routing**: Dynamic path selection based on state
-- **Subgraph Composition**: Modular agent architectures
-- **Command System**: Explicit state updates and flow control
-- **Structured Outputs**: Reliable decision making with Pydantic
-
-## 🚀 What I Learned
-
-### Multi-Agent Patterns
-- **Supervisor Pattern**: Coordinating multiple worker agents
-- **ReAct Loops**: Reason-Act-Observe cycles for iterative research
-- **Context Isolation**: Separate state spaces for different agents
-
-### System Integration
-- **Subgraph Composition**: Building complex systems from modular components  
-- **State Flow Design**: Managing data transitions across system boundaries
-- **Protocol Integration**: Working with MCP servers and external APIs
-
-### Production Considerations
-- **Error Handling**: Graceful failure recovery
-- **Resource Management**: Controlling API usage and iteration limits
-- **Performance Optimization**: Async patterns for concurrent operations
+![overview](https://github.com/user-attachments/assets/b71727bd-0094-40c4-af5e-87cdb02123b4)
 
 ## 📊 Example Results
 
@@ -61,9 +65,7 @@ The system can handle complex research queries like:
 - Specific citations and sources
 - Well-structured sections and conclusions
 
-## 🎓 Learning Journey
 
-This project demonstrates progression through:quirements, conduct parallel research, and generate detailed reports.
 
 ## 🎯 What I Built
 
@@ -105,11 +107,11 @@ graph TD
 
 ## � Project Structure
 
-The system is organized into progressive learning modules:
+The system is organized into progressive modules:
 
 ```
 deep_research_from_scratch/
-├── notebooks/                    # Learning modules (source of truth)
+├── notebooks/                    # Implementation modules (source of truth)
 │   ├── 1_scoping.ipynb          # User clarification & brief generation
 │   ├── 2_research_agent.ipynb   # Basic research agent with web search
 │   ├── 3_research_agent_mcp.ipynb # Advanced agent with MCP integration
@@ -126,7 +128,7 @@ deep_research_from_scratch/
 
 ## 🧩 Key Components
 
-### 1. Scoping Agent
+### [1. Scoping Agent](notebooks/1_scoping.ipynb)
 **Purpose**: Transforms user queries into structured research briefs
 
 ```mermaid
@@ -147,7 +149,7 @@ flowchart LR
 - Conversion of conversations into detailed research questions
 - Date-aware context for timely research
 
-### 2. Research Agent
+### [2. Research Agent](notebooks/2_research_agent.ipynb)
 **Purpose**: Conducts iterative research with web search and analysis
 
 ```mermaid
@@ -170,7 +172,7 @@ stateDiagram-v2
 - Automatic research compression for context management
 - Integration with external APIs (Tavily search)
 
-### 3. MCP Integration Agent
+### [3. MCP Integration Agent](notebooks/3_research_agent_mcp.ipynb)
 **Purpose**: Enhanced research using Model Context Protocol servers
 
 **Features**:
@@ -179,7 +181,7 @@ stateDiagram-v2
 - Async operations for better performance
 - Protocol-agnostic tool integration
 
-### 4. Supervisor Agent
+### [4. Supervisor Agent](notebooks/4_research_supervisor.ipynb)
 **Purpose**: Coordinates multiple research agents for complex queries
 
 ```mermaid
@@ -208,13 +210,45 @@ graph TD
 - Intelligent task decomposition
 - Result aggregation and synthesis
 
-### 5. Full System Integration
+### [5. Full System Integration](notebooks/5_full_agent.ipynb)
 **Purpose**: Complete end-to-end research workflow
 
 **Three-Phase Architecture**:
 1. **Scope**: Clarify user intent and generate research brief
 2. **Research**: Execute multi-agent research coordination
 3. **Write**: Synthesize findings into comprehensive reports
+
+## 🔧 Technical Implementation
+
+### State Management
+The system uses sophisticated state management with different schemas for different components:
+
+```python
+# Input validation
+AgentInputState: Only accepts user messages
+
+# Full workflow state
+AgentState: Complete system state with all fields
+
+# Research-specific state
+ResearcherState: Individual agent working state
+
+# Supervisor coordination state
+SupervisorState: Multi-agent coordination state
+```
+
+### Async Patterns
+Strategic use of async patterns for performance:
+- **Parallel Research**: Multiple agents working simultaneously
+- **Tool Execution**: Concurrent web searches and API calls
+- **State Transitions**: Efficient graph traversal
+
+### LangGraph Features
+Advanced graph patterns implemented:
+- **Conditional Routing**: Dynamic path selection based on state
+- **Subgraph Composition**: Modular agent architectures
+- **Command System**: Explicit state updates and flow control
+- **Structured Outputs**: Reliable decision making with Pydantic
 
 ## 🚀 Setup & Usage
 
@@ -225,8 +259,8 @@ graph TD
 ### Installation
 ```bash
 # Clone the repository
-git clone <your-repo-url>
-cd deep_research_from_scratch
+git clone https://github.com/Jai-Keshav-Sharma/Deep_Research_from_Scratch.git
+cd Deep_Research_from_Scratch
 
 # Install dependencies
 pip install -e .
@@ -279,50 +313,57 @@ This repo contains 5 tutorial notebooks that build a deep research system from s
 
 Each notebook builds on previous concepts, culminating in a production-ready research system capable of handling complex, multi-faceted queries.
 
-## 📚 Learning Modules
+## 📚 System Modules
 
-### 1. Scoping Agent (`notebooks/1_scoping.ipynb`)
-- **Focus**: User clarification and research brief generation
-- **Key Skills**: Structured outputs, conditional routing, state management
-- **Implementation**: Two-step workflow with intelligent clarification detection
+The system is implemented through 5 progressive modules, each building sophisticated research capabilities:
 
-### 2. Basic Research Agent (`notebooks/2_research_agent.ipynb`)
-- **Focus**: Iterative research with web search integration
-- **Key Skills**: ReAct patterns, tool integration, search optimization
-- **Implementation**: Synchronous tool execution with content summarization
+### [1. Scoping Agent](notebooks/1_scoping.ipynb)
+**Functionality**: User clarification and research brief generation
+- Intelligent clarification detection using structured outputs
+- Conversion of conversations into detailed research questions
+- Two-step workflow with conditional routing
 
-### 3. MCP Integration (`notebooks/3_research_agent_mcp.ipynb`)
-- **Focus**: Model Context Protocol server integration
-- **Key Skills**: Protocol-based tool access, async operations
-- **Implementation**: Local file system access with secure permissions
+### [2. Basic Research Agent](notebooks/2_research_agent.ipynb)
+**Functionality**: Iterative research with web search integration
+- ReAct-style agent loops with tool calling
+- Synchronous tool execution with content summarization
+- Strategic reflection to guide research direction
 
-### 4. Multi-Agent Supervisor (`notebooks/4_research_supervisor.ipynb`)
-- **Focus**: Parallel research coordination
-- **Key Skills**: Supervisor patterns, async orchestration, task delegation
-- **Implementation**: Dynamic agent deployment with parallel execution
+### [3. MCP Integration Agent](notebooks/3_research_agent_mcp.ipynb)
+**Functionality**: Model Context Protocol server integration
+- Local file system access for document research
+- Protocol-based tool access with async operations
+- Secure directory permissions and error handling
 
-### 5. Complete System (`notebooks/5_full_agent.ipynb`)
-- **Focus**: End-to-end integration of all components
-- **Key Skills**: System architecture, subgraph composition
-- **Implementation**: Three-phase workflow with comprehensive state management
+### [4. Multi-Agent Supervisor](notebooks/4_research_supervisor.ipynb)
+**Functionality**: Parallel research coordination
+- Dynamic agent deployment based on query complexity
+- Supervisor pattern with concurrent execution
+- Task delegation and result aggregation
+
+### [5. Complete System](notebooks/5_full_agent.ipynb)
+**Functionality**: End-to-end integration of all components
+- Three-phase architecture (Scope → Research → Write)
+- Comprehensive state management across subgraphs
+- Final report generation with research synthesis
 
 ## 🤝 Contributing
 
-This is a learning project, but suggestions and improvements are welcome! Feel free to:
+Suggestions and improvements are welcome! Feel free to:
 - Open issues for questions or bugs
 - Submit pull requests for enhancements
-- Share your own implementations and variations
+- Fork and adapt for your own projects
 
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 Acknowledgments
+## 🏗️ Development Notes
 
-Built as part of learning LangGraph and multi-agent systems. This project showcases practical implementation of advanced AI agent patterns, demonstrating both the technical depth and architectural considerations needed for production multi-agent systems.
+This project follows a notebook-driven development approach where Jupyter notebooks serve as the source of truth, automatically generating the corresponding Python package structure through `%%writefile` magic commands.
 
-The project follows a unique notebook-driven development approach where Jupyter notebooks serve as the source of truth, automatically generating the corresponding Python package structure through `%%writefile` magic commands.
+The implementation showcases advanced AI agent patterns and architectural considerations for production multi-agent systems, including sophisticated state management, async orchestration, and modular component design.
 
 ---
 
-*This project demonstrates the progression from simple agent patterns to sophisticated multi-agent research systems, providing a comprehensive learning resource for AI agent development.* 
+*A comprehensive implementation of multi-agent research systems using modern LangGraph patterns and best practices.* 
