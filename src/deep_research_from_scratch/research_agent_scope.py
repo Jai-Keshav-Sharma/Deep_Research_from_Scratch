@@ -20,6 +20,9 @@ from langgraph.types import Command
 from deep_research_from_scratch.prompts import clarify_with_user_instructions, transform_messages_into_research_topic_prompt
 from deep_research_from_scratch.state_scope import AgentState, ClarifyWithUser, ResearchQuestion, AgentInputState
 
+from dotenv import load_dotenv
+load_dotenv()
+
 # ===== UTILITY FUNCTIONS =====
 
 def get_today_str() -> str:
@@ -29,7 +32,7 @@ def get_today_str() -> str:
 # ===== CONFIGURATION =====
 
 # Initialize model
-model = init_chat_model(model="openai:gpt-4.1", temperature=0.0)
+model = init_chat_model(model="openai:gpt-4o-mini", temperature=0.0)
 
 # ===== WORKFLOW NODES =====
 

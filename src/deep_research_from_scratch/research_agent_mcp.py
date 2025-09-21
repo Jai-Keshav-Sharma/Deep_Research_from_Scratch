@@ -53,8 +53,8 @@ def get_mcp_client():
     return _client
 
 # Initialize models
-compress_model = init_chat_model(model="openai:gpt-4.1", max_tokens=32000)
-model = init_chat_model(model="anthropic:claude-sonnet-4-20250514")
+compress_model = init_chat_model(model="openai:gpt-4.1-nano", max_tokens=32000)
+model = init_chat_model(model="openai:gpt-4o-mini")
 
 # ===== AGENT NODES =====
 
@@ -97,7 +97,7 @@ async def tool_node(state: ResearcherState):
 
     Note: MCP requires async operations due to inter-process communication
     with the MCP server subprocess. This is unavoidable.
-    """
+    """     
     tool_calls = state["researcher_messages"][-1].tool_calls
 
     async def execute_tools():
